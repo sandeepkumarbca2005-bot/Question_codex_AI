@@ -39,11 +39,12 @@ from generator import (
 )
 
 app = Flask(__name__)
-app.secret_key = "secure_exam_key"
 app.config["MAX_CONTENT_LENGTH"] = 60 * 1024 * 1024  # 60 MB upload limit
 
 if load_dotenv is not None:
     load_dotenv()
+
+app.secret_key = os.getenv("FLASK_SECRET_KEY") or os.getenv("SECRET_KEY", "dev-only-change-me")
 
 CSV_FILE = "questionbank.csv"
 DB_FILE = "users.db"

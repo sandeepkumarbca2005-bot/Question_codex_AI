@@ -736,13 +736,16 @@ def ai_generate_questions(
             "Return only a JSON array of strings, no markdown, no explanation."
         )
 
-        llm = ChatGroq(
-            model=model,
-            api_key=groq_api_key,
-            temperature=max(0.0, min(1.0, temperature)),
-        )
-        response = llm.invoke(prompt)
-        content = getattr(response, "content", "") or ""
+        try:
+            llm = ChatGroq(
+                model=model,
+                api_key=groq_api_key,
+                temperature=max(0.0, min(1.0, temperature)),
+            )
+            response = llm.invoke(prompt)
+            content = getattr(response, "content", "") or ""
+        except Exception:
+            return None
 
         try:
             parsed = json.loads(content)
